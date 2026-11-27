@@ -41,10 +41,10 @@
 
 ## 主要改动
 
-- 普通收款码和固定金额收款码分开管理；订单只选择金额完全匹配的固定码，找不到时才回退到普通码。
-- 商户开发配置可生成限时扫码配置二维码，供配套 Android 监听应用导入服务器地址和通道配置。
-- 配置二维码包含 API Secret，仅应在可信设备上短时展示和扫码；不要截图、转发或公开。
-- Android 监听 APK 不在本仓库发布。源码仓库不包含 APK、签名密钥或商户配置。
+- **普通码与固定金额码分开管理**：订单优先使用金额完全匹配的固定码，没有匹配项时才回退到普通码。
+- **扫码导入手机监听配置**：商户开发配置可生成限时二维码，供配套 Android 应用导入服务器地址和通道配置。
+- **配置凭证安全保护**：二维码包含 API Secret，仅应在可信设备上短时展示和扫码；不要截图、转发或公开。
+- **APK 与签名材料不公开**：Android 监听 APK 不在本仓库发布，源码仓库不包含 APK、签名密钥或商户配置。
 - 固定金额二维码功能说明：[docs/QRCODE-TYPES-20261127.md](docs/QRCODE-TYPES-20261127.md)
 
 ## 功能特性
@@ -156,26 +156,6 @@
 
 <p align="center">
   <img src="imags/管理后台-1控制台数据看板.png" width="100%" alt="管理后台-控制台数据看板">
-</p>
-
-## 监听软件配置
-Fastpay易支付使用的是开源监听工具是SmsForwarder。
-开源项目地址：https://gitee.com/pp/SmsForwarder
-### 通道配置
-<p align="center">
-  <img src="imags/通道配置.jpg" width="100%" alt="监听软件配置-通道配置">
-</p>
-<p align="center">
-  <img src="imags/通道配置2.jpg" width="100%" alt="监听软件配置-通道配置">
-</p>
-
-#### 转发规则配置
-
-<p align="center">
-  <img src="imags/规则1.jpg" width="100%" alt="监听软件配置-规则配置">
-</p>
-<p align="center">
-  <img src="imags/规则2.jpg" width="100%" alt="监听软件配置-规则配置">
 </p>
 
 ### 开发对接 Demo
