@@ -1,0 +1,8 @@
+# Package the exact JAR already built and tested by the isolated Maven run.
+FROM eclipse-temurin:17-jre-jammy
+RUN groupadd --system fastpay && useradd --system --gid fastpay --home-dir /app fastpay
+WORKDIR /app
+COPY fastpay-server/target/fastpay-server-1.0.0.jar /app/fastpay.jar
+USER fastpay
+EXPOSE 7001
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70.0", "-jar", "/app/fastpay.jar", "--spring.profiles.active=prod"]

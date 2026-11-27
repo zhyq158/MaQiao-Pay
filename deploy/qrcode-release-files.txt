@@ -1,0 +1,16 @@
+fastpay-server/src/main/java/com/fastpay/dto/PayQrcodeDTO.java
+fastpay-server/src/main/java/com/fastpay/entity/PayQrcode.java
+fastpay-server/src/main/java/com/fastpay/service/PayQrcodeService.java
+fastpay-server/src/main/java/com/fastpay/service/impl/PayQrcodeServiceImpl.java
+fastpay-server/src/main/java/com/fastpay/service/impl/PayOrderServiceImpl.java
+fastpay-server/src/main/java/com/fastpay/controller/admin/AdminQrcodeController.java
+fastpay-server/src/main/java/com/fastpay/controller/merchant/MerchantQrcodeController.java
+fastpay-server/src/main/java/com/fastpay/controller/pay/PayController.java
+fastpay-server/src/main/resources/db/init.sql
+fastpay-server/src/main/resources/db/migration-fixed-qrcode.sql
+fastpay-server/src/test/java/com/fastpay/service/impl/PayQrcodeServiceTest.java
+fastpay-merchant/src/views/shop/index.vue
+fastpay-merchant/src/views/qrcode/index.vue
+fastpay-merchant/src/views/pay/index.vue
+fastpay-admin/src/views/shop/index.vue
+fastpay-admin/src/views/qrcode/index.vue

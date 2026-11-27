@@ -1,0 +1,56 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.production.example
+INITIAL_ADMIN_CREDENTIALS.txt
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ipa
+*.mobileprovision
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local runtime and generated files
+.playwright-cli/
+output/
+**/node_modules/
+**/dist/
+**/target/
+coverage/
+
+# Host-specific deployment snapshots and activation notes
+deploy/host-*
+deploy/*activate*
+deploy/*prepare-release*
+deploy/*verify-release*
+deploy/*isolated-check*
+deploy/deployment-notes.md
+
+# Existing IDE/build files
+*.class
+*.ear
+.idea/
+target/
+*.iml
+*.ipr
+*.iws
+.svn/
+rebel.xml
+.rebel-remote.xml.*
+/logs
+.settings/
+/bin
+.project
+.classpath
+.factorypath
+.tgitconfig
+.springBeans
+dist

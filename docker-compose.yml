@@ -1,0 +1,77 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?set MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./fastpay-server/src/main/resources/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - fastpay
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  api:
+    build:
+      context: ./fastpay-server
+    restart: unless-stopped
+    mem_limit: 768m
+    env_file:
+      - .env.production
+    environment:
+      TZ: Asia/Shanghai
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE}?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      FASTPAY_JWT_SECRET: ${FASTPAY_JWT_SECRET}
+      FASTPAY_ADMIN_USERNAME: ${FASTPAY_ADMIN_USERNAME}
+      FASTPAY_ADMIN_PASSWORD: ${FASTPAY_ADMIN_PASSWORD}
+      FASTPAY_PAY_PAGE_DOMAIN: ${FASTPAY_PAY_PAGE_DOMAIN}
+      FASTPAY_NOTIFY_CALLBACK_URL: ${FASTPAY_NOTIFY_CALLBACK_URL}
+      FASTPAY_ALLOWED_ORIGINS: ${FASTPAY_ALLOWED_ORIGINS:-http://localhost:3001,http://localhost:3002}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "7001"
+    networks:
+      - fastpay
+    stop_grace_period: 30s
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:17102:80"
+    networks:
+      - fastpay
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  fastpay:
+    name: bigbear_fastpay_private
+
+volumes:
+  mysql_data:
+    name: bigbear_fastpay_mysql_data
